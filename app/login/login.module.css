@@ -1,0 +1,48 @@
+.page { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; }
+
+/* Exercise-book page: ruled lines and a red margin */
+.book {
+  background-color: #fbfaf4;
+  background-image:
+    linear-gradient(90deg, transparent 72px, #d8504d 72px, #d8504d 74px, transparent 74px),
+    repeating-linear-gradient(transparent 0 43px, #b9cbe3 43px 44px);
+  display: flex; align-items: center; padding: 0 4rem 0 7rem;
+}
+.book h1 {
+  font-family: var(--font-display), serif; font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 3.4rem); line-height: 44px; color: #1f3a5f;
+}
+
+.panel { background: #1f3a5f; display: grid; place-items: center; padding: 2rem; }
+.card { width: min(400px, 100%); background: #fff; border-radius: 10px; padding: 2.25rem; }
+.card h2 { font-family: var(--font-display), serif; font-size: 1.5rem; color: #1f3a5f; }
+.hint { color: #5b6472; margin: .35rem 0 1.5rem; font-size: .95rem; }
+
+.form { display: flex; flex-direction: column; gap: .4rem; }
+.form label { font-weight: 600; font-size: .9rem; color: #2b3340; margin-top: .6rem; }
+.form input {
+  width: 100%; padding: .7rem .8rem; border: 1px solid #b8c0cc; border-radius: 6px;
+  font-size: 1rem; font-family: inherit;
+}
+.form input:focus-visible, .submit:focus-visible, .pw button:focus-visible {
+  outline: 3px solid #f2c94c; outline-offset: 1px;
+}
+.pw { position: relative; }
+.pw input { padding-right: 4.2rem; }
+.pw button {
+  position: absolute; right: .4rem; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; color: #1f3a5f; font-weight: 600; cursor: pointer; padding: .3rem .5rem;
+}
+.error { color: #a32620; background: #fdecea; padding: .6rem .8rem; border-radius: 6px; margin-top: .6rem; font-size: .9rem; }
+.submit {
+  margin-top: 1.1rem; padding: .8rem; border: 0; border-radius: 6px; cursor: pointer;
+  background: #f2c94c; color: #1d2433; font-weight: 700; font-size: 1rem;
+}
+.submit:disabled { opacity: .6; cursor: wait; }
+.help { margin-top: 1.25rem; font-size: .85rem; color: #5b6472; }
+
+@media (max-width: 800px) {
+  .page { grid-template-columns: 1fr; }
+  .book { display: none; }
+  .panel { min-height: 100vh; }
+}

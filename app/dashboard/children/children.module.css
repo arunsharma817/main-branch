@@ -1,0 +1,20 @@
+.wrap { max-width: 880px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.wrap h1 { font-family: var(--font-display), serif; color: #1f3a5f; font-size: 1.9rem; margin: .25rem 0 1.25rem; }
+.link { color: #1f3a5f; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.link:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+.empty { color: #5b6472; padding: 1rem 0; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.card { border: 1px solid #d5dbe4; border-radius: 8px; padding: 1.1rem 1.25rem; }
+.card h2 { font-size: 1.15rem; color: #1f3a5f; margin: 0 0 .6rem; }
+.card dl { margin: 0; display: grid; gap: .35rem; }
+.card dl div { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+.card dt { color: #5b6472; }
+.card dd { margin: 0; font-weight: 600; }
+
+.alertBox { border: 1px solid #d5dbe4; border-radius: 8px; padding: 1rem 1.25rem; margin: 0 0 1.5rem; max-width: 520px; }
+.alertBox h2 { font-size: 1.05rem; color: #1f3a5f; margin: 0 0 .4rem; }
+.alertBox p { margin: .3rem 0 .7rem; font-size: .95rem; color: #2b3340; }
+.btn { background: #1f3a5f; color: #fff; border: 0; border-radius: 6px; padding: .6rem 1rem; font-weight: 600; cursor: pointer; font-size: .95rem; }
+.btn:disabled { opacity: .6; cursor: wait; }
+.btn:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+.error { color: #a32620; background: #fdecea; padding: .5rem .7rem; border-radius: 6px; }
