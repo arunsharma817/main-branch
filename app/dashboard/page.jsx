@@ -16,6 +16,7 @@ export default async function Dashboard() {
           <Link href="/dashboard/parents">Manage parents</Link>
           <Link href="/dashboard/students">Manage students</Link>
           <Link href="/dashboard/attendance">Attendance</Link>
+          <Link href="/dashboard/fees">Fees</Link>
         </nav>
       )}
 

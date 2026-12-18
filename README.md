@@ -83,3 +83,15 @@ Install the new package: `npm i web-push`. Then add the new settings from `.env.
 3. Only message parents who agreed to receive WhatsApp messages from the school (collect this at admission).
 
 **App notifications (Web Push):** generate VAPID keys, put them in `.env`. A parent with a login opens "My children" and taps "Turn on alerts" on each device. iPhone needs the site added to the Home Screen first. Push needs HTTPS (localhost works for testing).
+
+## Fee engine (admin only)
+Set up in this order: **Fee heads** -> **Fee calendar** -> **Fee structures** -> **Generate fees**. Then add **Concessions** and record payments in **Student ledgers**. Everything starts from `/dashboard/fees`.
+
+- **Fee heads:** kinds of fee (Tuition, Transport...). A head used anywhere can't be deleted, only made inactive.
+- **Fee calendar** (per academic year): first month of monthly fees, monthly due day (1-28), up to 6 named terms with due dates, and a one-time due date.
+- **Fee structure** (per class): lines of fee head + amount + frequency. Monthly = 12 instalments, Per term = one per calendar term, One-time = once.
+- **Generate fees** (per class): creates each active student's charges. Run it again any time; only missing charges are added and existing ones never change. Instalments due before the student's admission month are skipped (one-time fees are not).
+- **Concessions:** percentage (of the full fee) or flat amount off each instalment, for chosen fee heads or all. Percentage ones apply first, then flat, oldest first, and the discount never exceeds the fee. Added to existing charges immediately and to later ones automatically. They can't be edited: revoke and add a new one.
+- **Ledger:** append-only entries (charge, concession, concession revoked, payment, payment reversed). Balance = sum of entries. Payments are applied to the oldest due instalment first. Status per instalment: Paid, Overdue, Due today, Upcoming, Waived. Mistakes are corrected by reversal, never by editing or deleting.
+- **Payments:** manual recording only (cash, UPI, cheque, bank transfer, other) with a receipt number per academic year (like 2026-27/00012). A payment can't exceed the outstanding balance.
+- All money is stored as whole paise, so there are no rounding drifts. Percentages are rounded to the nearest paisa per instalment.
