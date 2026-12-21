@@ -1,0 +1,35 @@
+.wrap { max-width: 1040px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+.header h1 { font-family: var(--font-display), serif; color: #1f3a5f; font-size: 1.9rem; margin: 0; }
+.sectionTitle { font-size: 1.05rem; color: #1f3a5f; margin: 1.75rem 0 .6rem; }
+.quiet { color: #5b6472; font-size: .92rem; margin: .25rem 0; }
+.miniLabel { color: #5b6472; font-size: .8rem; margin: 0 0 .25rem; }
+
+.grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .85rem; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.stat { display: flex; flex-direction: column; gap: .2rem; height: 100%; background: #fff; border: 1px solid #d5dbe4; border-left: 4px solid #1f3a5f; border-radius: 8px; padding: .9rem 1rem; text-decoration: none; color: inherit; }
+.statLink:hover { background: #f7f9fc; }
+.statLink:focus-visible, .button:focus-visible, .attention a:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+.statLabel { color: #5b6472; font-size: .85rem; }
+.statValue { font-size: 1.65rem; color: #1d2433; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.statSub { color: #5b6472; font-size: .82rem; }
+.good { border-left-color: #1c6b36; }
+.warn { border-left-color: #b07d00; }
+.bad { border-left-color: #a32620; }
+
+.attention { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.attention a { display: block; background: #fdf3d6; color: #5a4300; border-radius: 6px; padding: .65rem .9rem; font-weight: 600; text-decoration: none; }
+.attention a:hover { background: #fbeab8; }
+
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.card { display: grid; grid-template-columns: 1.2fr 1.4fr auto; gap: 1rem; align-items: center; border: 1px solid #d5dbe4; border-radius: 8px; padding: .9rem 1.1rem; }
+.cardTitle { font-size: 1.05rem; color: #1f3a5f; margin: 0; }
+.chip { display: inline-block; padding: .15rem .65rem; border-radius: 999px; font-size: .85rem; font-weight: 600; }
+.chip.good { background: #e3f4e8; color: #1c6b36; }
+.chip.warn { background: #fdf3d6; color: #7a5a00; }
+.chip.bad { background: #fdecea; color: #a32620; }
+.muted { background: #eceef2; color: #4a5361; }
+.button { display: inline-block; background: #1f3a5f; color: #fff; padding: .6rem 1.1rem; border-radius: 6px; font-weight: 600; text-decoration: none; font-size: .95rem; }
+.plain { margin: 0; padding-left: 1.2rem; line-height: 1.7; }
+
+@media (max-width: 700px) {
+  .card { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,37 @@
+.shell { min-height: 100vh; display: grid; grid-template-columns: 264px minmax(0, 1fr); }
+.content { min-width: 0; outline: none; }
+
+.side { background: #1f3a5f; color: #fff; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.brand { font-family: var(--font-display), serif; font-weight: 700; font-size: 1.35rem; padding: 1.4rem 1.4rem 1rem; }
+.nav { flex: 1; padding: 0 .75rem 1rem; }
+.group { margin-top: .9rem; }
+.groupTitle { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: #b9c8de; margin: 0 .75rem .35rem; }
+.list { list-style: none; margin: 0; padding: 0; }
+.link { display: block; color: #fff; text-decoration: none; padding: .55rem .75rem; border-radius: 6px; border-left: 3px solid transparent; font-size: .95rem; }
+.link:hover { background: rgba(255, 255, 255, .1); }
+.active { background: rgba(255, 255, 255, .16); border-left-color: #f2c94c; font-weight: 700; }
+.link:focus-visible, .signout:focus-visible, .menuBtn:focus-visible { outline: 3px solid #f2c94c; outline-offset: 2px; }
+
+.user { border-top: 1px solid rgba(255, 255, 255, .2); padding: 1rem 1.4rem 1.25rem; }
+.userName { font-weight: 700; margin: 0; }
+.userRole { color: #b9c8de; font-size: .85rem; margin: .1rem 0 .7rem; }
+.signout { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .6); border-radius: 6px; padding: .45rem .9rem; font-weight: 600; cursor: pointer; font-size: .9rem; }
+.signout:hover { background: rgba(255, 255, 255, .12); }
+
+.topbar { display: none; }
+.scrim { display: none; }
+.skip { position: absolute; left: -999px; top: 0; background: #f2c94c; color: #1d2433; padding: .6rem 1rem; z-index: 50; font-weight: 700; }
+.skip:focus { left: 0; }
+
+@media (max-width: 860px) {
+  .shell { display: block; }
+  .topbar { display: flex; align-items: center; gap: 1rem; position: sticky; top: 0; z-index: 20; background: #1f3a5f; color: #fff; padding: .6rem 1rem; }
+  .menuBtn { background: #fff; color: #1f3a5f; border: 0; border-radius: 6px; padding: .45rem .9rem; font-weight: 700; cursor: pointer; font-size: .95rem; }
+  .brandSmall { font-family: var(--font-display), serif; font-weight: 700; font-size: 1.15rem; }
+  .side { position: fixed; z-index: 40; top: 0; left: 0; bottom: 0; width: min(300px, 85vw); height: auto; transform: translateX(-100%); transition: transform .2s ease; }
+  .sideOpen { transform: translateX(0); }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 30; background: rgba(0, 0, 0, .45); border: 0; cursor: pointer; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side { transition: none; }
+}

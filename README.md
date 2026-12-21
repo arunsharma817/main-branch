@@ -95,3 +95,12 @@ Set up in this order: **Fee heads** -> **Fee calendar** -> **Fee structures** ->
 - **Ledger:** append-only entries (charge, concession, concession revoked, payment, payment reversed). Balance = sum of entries. Payments are applied to the oldest due instalment first. Status per instalment: Paid, Overdue, Due today, Upcoming, Waived. Mistakes are corrected by reversal, never by editing or deleting.
 - **Payments:** manual recording only (cash, UPI, cheque, bank transfer, other) with a receipt number per academic year (like 2026-27/00012). A payment can't exceed the outstanding balance.
 - All money is stored as whole paise, so there are no rounding drifts. Percentages are rounded to the nearest paisa per instalment.
+
+## Dashboard menus and summary blocks
+- `app/dashboard/layout.jsx` wraps every dashboard page with a sidebar menu for the signed-in role. Menus are defined in `lib/nav.js`: add a page there to show it in the menu. On phones the menu opens from a "Menu" button.
+- Home page (`/dashboard`) shows different blocks per role:
+  - **Admin:** needs-attention list; attendance today (present, absent, on leave, not marked yet); fees (collected today, collected this month, pending, overdue); school totals.
+  - **Teacher:** my classes with today's attendance status and a "Take attendance" button; pending classes; absent students today.
+  - **Parent:** each child's attendance today and fee status (overdue, to pay later, or no dues).
+  - **Student:** class, admission number, attendance today.
+- Numbers come from `lib/dashboard-stats.js`. "Present today" counts Present and Late. Fee blocks use the current academic year (April start), or the latest year that has fees. "Collected" is by the date the money was received, minus reversed payments. Overdue and pending are worked out in a few database queries, and match the full ledger calculation.
