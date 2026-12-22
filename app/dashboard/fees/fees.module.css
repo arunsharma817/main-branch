@@ -76,3 +76,11 @@
 @media (max-width: 640px) {
   .row, .line, .termLine { grid-template-columns: 1fr; }
 }
+
+.noPrint { }
+@media print {
+  .noPrint { display: none !important; }
+  .wrap { max-width: none; padding: 0; }
+  .tableWrap { border: 0; overflow: visible; }
+  .table { font-size: .8rem; }
+}

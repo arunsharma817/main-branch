@@ -14,7 +14,7 @@ export default async function AdminView() {
 
   const attention = [];
   if (a.pendingClasses > 0) attention.push({ href: "/dashboard/attendance", text: `Attendance not taken yet in ${a.pendingClasses} ${a.pendingClasses === 1 ? "class" : "classes"}` });
-  if (f.position?.overdueStudents > 0) attention.push({ href: "/dashboard/fees/students", text: `${f.position.overdueStudents} ${f.position.overdueStudents === 1 ? "student has" : "students have"} overdue fees (${formatINR(f.position.overdue)})` });
+  if (f.position?.overdueStudents > 0) attention.push({ href: "/dashboard/fees/defaulters", text: `${f.position.overdueStudents} ${f.position.overdueStudents === 1 ? "student has" : "students have"} overdue fees (${formatINR(f.position.overdue)})` });
   if (s.failedAlerts > 0) attention.push({ href: "/dashboard/attendance/alerts", text: `${s.failedAlerts} parent ${s.failedAlerts === 1 ? "alert" : "alerts"} failed to send in the last 24 hours` });
 
   return (
@@ -52,7 +52,7 @@ export default async function AdminView() {
           {f.position ? (
             <>
               <li><StatCard label="Fees pending" value={formatINR(f.position.pending)} sub="Overdue and upcoming" href="/dashboard/fees" /></li>
-              <li><StatCard label="Overdue" value={formatINR(f.position.overdue)} sub={`${f.position.overdueStudents} ${f.position.overdueStudents === 1 ? "student" : "students"}`} tone={f.position.overdue ? "bad" : "good"} href="/dashboard/fees/students" /></li>
+              <li><StatCard label="Overdue" value={formatINR(f.position.overdue)} sub={`${f.position.overdueStudents} ${f.position.overdueStudents === 1 ? "student" : "students"}`} tone={f.position.overdue ? "bad" : "good"} href="/dashboard/fees/defaulters" /></li>
             </>
           ) : (
             <li><StatCard label="Fees pending" value="-" sub="No fees generated yet" href="/dashboard/fees/generate" /></li>

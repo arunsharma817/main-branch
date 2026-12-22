@@ -15,6 +15,9 @@ const TILES = [
   ["/dashboard/fees/generate", "Generate fees", "Create each student's charges"],
   ["/dashboard/fees/concessions", "Concessions", "Discounts, scholarships, sibling offers"],
   ["/dashboard/fees/students", "Student ledgers", "Dues, payments and statements"],
+  ["/dashboard/fees/defaulters", "Defaulters", "Who owes what, and for how long"],
+  ["/dashboard/fees/receipts", "Receipts register", "Day book, totals by payment mode"],
+  ["/dashboard/fees/online", "Online payments", "Gateway orders and problems"],
 ];
 
 export default async function FeesHub({ searchParams }) {

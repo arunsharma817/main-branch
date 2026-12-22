@@ -17,7 +17,7 @@ export async function recordPayment(studentId, academicYear, _prev, formData) {
   const amount = toPaise(formData.get("amount"));
   if (!amount) return { error: "Enter a valid amount, like 2500 or 2500.50." };
   const mode = String(formData.get("mode") ?? "");
-  if (!Object.hasOwn(PAYMENT_MODES, mode)) return { error: "Choose how the payment was made." };
+  if (mode === "ONLINE" || !Object.hasOwn(PAYMENT_MODES, mode)) return { error: "Choose how the payment was made." };
   const receivedOn = String(formData.get("receivedOn") ?? "");
   if (!isValidISODate(receivedOn) || receivedOn > todayISO()) return { error: "Enter the date the money was received (not in the future)." };
 
@@ -32,7 +32,7 @@ export async function recordPayment(studentId, academicYear, _prev, formData) {
   });
   if (r.error) return r;
   revalidatePath(`/dashboard/fees/students/${studentId}`);
-  return { ok: true, receiptNo: r.receiptNo };
+  return { ok: true, receiptNo: r.receiptNo, entryId: r.entryId };
 }
 
 export async function reversePaymentAction(entryId, studentId, _prev, formData) {

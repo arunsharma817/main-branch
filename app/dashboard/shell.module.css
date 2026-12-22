@@ -35,3 +35,8 @@
 @media (prefers-reduced-motion: reduce) {
   .side { transition: none; }
 }
+
+@media print {
+  .side, .topbar, .scrim, .skip { display: none !important; }
+  .shell { display: block; }
+}

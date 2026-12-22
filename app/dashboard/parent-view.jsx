@@ -44,8 +44,8 @@ export default async function ParentView() {
           ))}
         </ul>
       </section>
-      <p><Link href="/dashboard/children" className={styles.button}>Open my children</Link></p>
-      <p className={styles.quiet}>As of {formatDate(s.today)}. For fee details, please contact the school office.</p>
+      <p><Link href="/dashboard/my-fees" className={styles.button}>Fees and payments</Link> <Link href="/dashboard/children" className={styles.button}>My children</Link></p>
+      <p className={styles.quiet}>As of {formatDate(s.today)}.</p>
     </>
   );
 }

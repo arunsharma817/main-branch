@@ -28,6 +28,8 @@ const ledgerSchema = new Schema(
     paymentMode: { type: String, enum: Object.keys(PAYMENT_MODES) },
     reference: { type: String, default: "" },
     receiptNo: { type: String },
+    gatewayPaymentId: { type: String }, // online payments: the gateway's payment id
+    gatewayOrderId: { type: String },
     receivedOn: { type: Date },
     note: { type: String, default: "" },
     createdBy: { type: Schema.Types.ObjectId, ref: "User" },
@@ -40,6 +42,8 @@ ledgerSchema.index({ academicYear: 1, type: 1 });
 // These make generating twice, applying a concession twice, or reversing twice impossible:
 ledgerSchema.index({ student: 1, academicYear: 1, head: 1, periodKey: 1 }, { unique: true, partialFilterExpression: { type: "CHARGE" } });
 ledgerSchema.index({ refCharge: 1, concession: 1 }, { unique: true, partialFilterExpression: { type: "CONCESSION" } });
+// One ledger payment per gateway payment, however many times a notification arrives
+ledgerSchema.index({ gatewayPaymentId: 1 }, { unique: true, partialFilterExpression: { gatewayPaymentId: { $type: "string" } } });
 ledgerSchema.index({ reverses: 1 }, { unique: true, partialFilterExpression: { reverses: { $exists: true } } });
 
 export const FeeLedger = models.FeeLedger || model("FeeLedger", ledgerSchema);

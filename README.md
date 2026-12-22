@@ -104,3 +104,35 @@ Set up in this order: **Fee heads** -> **Fee calendar** -> **Fee structures** ->
   - **Parent:** each child's attendance today and fee status (overdue, to pay later, or no dues).
   - **Student:** class, admission number, attendance today.
 - Numbers come from `lib/dashboard-stats.js`. "Present today" counts Present and Late. Fee blocks use the current academic year (April start), or the latest year that has fees. "Collected" is by the date the money was received, minus reversed payments. Overdue and pending are worked out in a few database queries, and match the full ledger calculation.
+
+## Receipts, online payments and defaulter reports
+Install the new package: `npm i pdf-lib`. Then add the new settings from `.env.example`.
+
+### Counter receipts (PDF)
+- Every payment has a receipt: **Receipt (PDF)** appears after recording a payment, in the student's statement, in the Receipts register, and on the parent's payments list.
+- One A4 page with a Parent copy and an Office copy: school name, receipt number, student, class, what the payment was applied to (grouped by fee head), amount in figures and words, payment mode and reference, and the balance after the payment. Cancelled (reversed) payments are stamped CANCELLED.
+- What a payment was applied to is worked out as the books stood when it was taken (oldest due first), so an old receipt doesn't change when later things happen.
+- Receipts use the PDF standard fonts, so amounts show as "Rs." and only Western characters print (Hindi or other scripts appear as "?"). Names in English print fine.
+- **Receipts register** (`/dashboard/fees/receipts`): the day book. Pick dates to see every payment, totals by payment mode, and print it for the cash book. Cancelled receipts are shown struck through and not counted.
+- Who can open a receipt: admins, and the parents or the student the payment belongs to. Nobody else.
+
+### Online payments (Razorpay)
+1. Create a Razorpay account. In **Test mode**, create API keys and put the key id and secret in `.env`.
+2. In the Razorpay dashboard, go to Webhooks, add `https://YOUR-DOMAIN/api/webhooks/razorpay`, choose a secret (put it in `.env` as `RAZORPAY_WEBHOOK_SECRET`) and tick the events **payment.captured**, **order.paid** and **payment.failed**.
+3. In Razorpay's payment capture settings choose **automatic capture**. This system only records payments the gateway reports as captured.
+4. Testing on your own computer needs a tunnel (for example ngrok) so Razorpay can reach the webhook. Use Razorpay's test cards and test UPI.
+5. Parents open **Fees and payments**, choose an amount (due now, full balance or another amount) and pay in the Razorpay window. The receipt appears straight away.
+
+How it stays safe:
+- The server decides the amount and creates the gateway order. The browser can't change it.
+- A payment is recorded only after the signature checks out **and** the gateway confirms it was captured, in INR, for exactly that amount.
+- Two things report each payment: the parent's browser and the webhook. Whichever comes first records it; the other does nothing. The same payment can never be recorded twice, even if the gateway repeats a notification.
+- Webhooks are checked with the raw-body signature. Wrong or missing signatures are rejected. If something goes wrong on our side the gateway retries for up to 24 hours.
+- **Online payments** page (`/dashboard/fees/online`) lists every attempt and anything that needs a person (amount mismatch, unexpected status).
+- Refunds: refund in the Razorpay dashboard first, then reverse the payment in the student's ledger. The system doesn't move money back by itself.
+- Go live only after a full test-mode run: successful payment, failed payment, closing the window, and the webhook arriving before and after the browser.
+
+### Defaulter reports
+- `/dashboard/fees/defaulters`: students whose fees are past their due date today. Filter by academic year, class, how long overdue (30, 60 or 90+ days), minimum amount, or search by name or admission number.
+- Shows overdue amount, number of overdue instalments, oldest due date, ageing buckets (1-30, 31-60, 61-90, 90+ days), parent contact, and last payment. Payments are applied to the oldest instalments first, so the ageing reflects what is really still unpaid.
+- **Download CSV** (opens in Excel, includes both parents' phone numbers) and **Print report** keep your current filters. Fees not yet due are never counted.

@@ -9,6 +9,7 @@ import { requireSession } from "@/lib/session";
 import { Class } from "@/models/Class";
 import { FeeLedger } from "@/models/FeeLedger";
 import { Student } from "@/models/Student";
+import { PAYMENT_MODES } from "@/lib/fee-calendar";
 import { recordPayment, reversePaymentAction } from "./actions";
 import PaymentForm from "./payment-form";
 import ReverseForm from "./reverse-form";
@@ -123,7 +124,7 @@ export default async function StudentLedgerPage({ params, searchParams }) {
                   e.type === "CHARGE" ? `${e.headName}, ${e.periodLabel}`
                   : e.type === "CONCESSION" ? `Concession: ${e.concessionName} on ${e.headName}, ${e.periodLabel}`
                   : e.type === "CONCESSION_REVERSAL" ? `Concession revoked: ${e.concessionName} on ${e.headName}, ${e.periodLabel}`
-                  : e.type === "PAYMENT" ? `Payment, receipt ${e.receiptNo}, ${e.paymentMode}${e.reference ? ` (${e.reference})` : ""}, received ${formatDate(iso(e.receivedOn))}${e.reversed ? ", reversed" : ""}`
+                  : e.type === "PAYMENT" ? `Payment, receipt ${e.receiptNo}, ${PAYMENT_MODES[e.paymentMode] ?? e.paymentMode}${e.reference ? ` (${e.reference})` : ""}, received ${formatDate(iso(e.receivedOn))}${e.reversed ? ", reversed" : ""}`
                   : `Payment reversed, receipt ${e.receiptNo}: ${e.note}`;
                 return (
                   <tr key={String(e._id)}>
@@ -131,7 +132,12 @@ export default async function StudentLedgerPage({ params, searchParams }) {
                     <td>{label}</td>
                     <td className={styles.num}>{e.amount < 0 ? `-${formatINR(-e.amount)}` : formatINR(e.amount)}</td>
                     <td className={styles.num}>{formatINR(e.running)}</td>
-                    <td>{e.type === "PAYMENT" && !e.reversed && <ReverseForm action={reversePaymentAction.bind(null, String(e._id), id)} />}</td>
+                    <td>
+                      {e.type === "PAYMENT" && (
+                        <a href={`/api/fees/receipts/${e._id}`} target="_blank" rel="noopener noreferrer" className={styles.link}>Receipt (PDF)</a>
+                      )}
+                      {e.type === "PAYMENT" && !e.reversed && <ReverseForm action={reversePaymentAction.bind(null, String(e._id), id)} online={e.paymentMode === "ONLINE"} />}
+                    </td>
                   </tr>
                 );
               })}
